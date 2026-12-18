@@ -12,7 +12,7 @@ services:
             - ./config.ini:/app/config.ini:ro
         devices:
             - /dev/dri
-        entrypoint: ["/app/llama-server", "--models-preset", "config.ini"]
+        entrypoint: ["/app/llama-server", "--models-preset", "config.ini", "--models-max", "1"]
 
 networks:
     dev:
