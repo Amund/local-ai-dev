@@ -6,7 +6,7 @@ This is my personal AI-assisted development system with no internet connection. 
 
 ## Description
 
-This repository contains the complete configuration to run multiple Qwen3 models in parallel with [llama-server](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md) in a Docker container with Vulkan support. It allows you to benefit from complete AI assistance locally, without any internet connection required.
+This repository contains the complete configuration to run multiple models with [llama-server](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md) in a Docker container with Vulkan support. It allows you to benefit from complete AI assistance locally, without any internet connection required.
 
 It works not so bad on my desktop, an average computer with a 8Gb GPU. You can adjust models parameters in `config.ini` to adapt for your hardware.
 

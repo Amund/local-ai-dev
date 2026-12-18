@@ -1,11 +1,11 @@
-name: Qwen3.5 local
+name: Qwen4 local
 version: 1.0.0
 schema: v1
 
 models:
-  - name: unsloth/Qwen3.6-35B-A3B-GGUF
+  - name: ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO
     provider: openai
-    model: unsloth/Qwen3.6-35B-A3B-GGUF
+    model: ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO
     apiBase: http://127.0.0.1:9090/v1
     roles:
       - chat
@@ -14,38 +14,14 @@ models:
       - autocomplete
     capabilities:
       - tool_use
-  - name: unsloth/Qwen3.6-think-35B-A3B-GGUF
+  - name: ISTA-DASLab/Qwen4-think-35B-A3B-GSQ-RCO
     provider: openai
-    model: unsloth/Qwen3.6-think-35B-A3B-GGUF
+    model: ISTA-DASLab/Qwen4-think-35B-A3B-GSQ-RCO
     apiBase: http://127.0.0.1:9090/v1
     roles:
       - chat
       - edit
       - apply
-  - name: unsloth/Qwen3.5-9B-GGUF
-    provider: openai
-    model: unsloth/Qwen3.5-9B-GGUF
-    apiBase: http://127.0.0.1:9090/v1
-    roles:
-      - chat
-  - name: unsloth/Qwen3.5-4B-GGUF
-    provider: openai
-    model: unsloth/Qwen3.5-4B-GGUF
-    apiBase: http://127.0.0.1:9090/v1
-    roles:
-      - chat
-  - name: unsloth/Qwen3.5-2B-GGUF
-    provider: openai
-    model: unsloth/Qwen3.5-2B-GGUF
-    apiBase: http://127.0.0.1:9090/v1
-    roles:
-      - chat
-  - name: unsloth/Qwen3.5-0.8B-GGUF
-    provider: openai
-    model: unsloth/Qwen3.5-0.8B-GGUF
-    apiBase: http://127.0.0.1:9090/v1
-    roles:
-      - chat
 
 context:
   - provider: code
