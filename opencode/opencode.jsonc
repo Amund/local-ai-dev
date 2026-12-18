@@ -19,9 +19,12 @@
 	},
 	"agent": {
 		"explore": {
-			"disable": true
+			"disable": false
 		},
 		"general": {
+			"disable": false
+		},
+		"scout": {
 			"disable": true
 		}
 	}
