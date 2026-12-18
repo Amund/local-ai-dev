@@ -26,6 +26,27 @@ logs:
 	@docker compose logs -f
 
 
+## MODÈLES
+# Fichiers utilisés par les presets de config.ini (model, shard, mmproj), téléchargés dans ./models
+# Un fichier déjà présent est ignoré ; un téléchargement interrompu reprend depuis son .part
+MODELS_DIR := ./models/Qwen4-35B-A3B-GSQ-RCO
+MODELS_URL := https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF/resolve/main
+MODELS_FILES := \
+	Qwen4-35B-A3B-GSQ-RCO-Q3_K_XL-00001-of-00002.gguf \
+	ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf \
+	mmproj-Qwen4-35B-A3B-BF16.gguf
+.PHONY: models
+
+models: # Download model files (~41 GB)
+	@mkdir -p $(MODELS_DIR)
+	@for f in $(MODELS_FILES); do \
+		out="$(MODELS_DIR)/$$(basename $$f)"; \
+		if [ -f "$$out" ]; then echo "ok   $$out"; continue; fi; \
+		echo "get  $$out"; \
+		curl -fL -C - --progress-bar -o "$$out.part" "$(MODELS_URL)/$$f" && mv "$$out.part" "$$out" || exit 1; \
+	done
+
+
 ## OUTILS COURANTS
 .PHONY: sync-opencode sync-continue remove-index easy-dataset
 

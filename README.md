@@ -19,8 +19,9 @@ It works not so bad on my desktop, an average computer with a 8Gb GPU. You can a
 ## Installation
 
 - Clone this repository
+- Download model files with `make models` (~41 GB, into the `models` folder). Already downloaded files are skipped, and an interrupted download resumes where it stopped.
 - Start containers with `make up`
-- Check `http://localhost:9090/` to see if the server is running and models are available. You can launch first downloads from there. Models are then cached in the `models` folder.
+- Check `http://localhost:9090/` to see if the server is running and models are available.
 - Copy opencode config to its global config folder with `make sync-opencode`
 - Copy continue agent to its global config folder with `make sync-continue`
 
